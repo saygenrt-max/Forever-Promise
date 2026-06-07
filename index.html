@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভালোবাসার বিশেষ অঙ্গীকারনামা</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- html2canvas library for downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #c9184a;
+            --bg: #fff0f3;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Step Logic */
+        .step { display: none; padding: 30px; animation: slideIn 0.4s ease; }
+        .step.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Creator Image Section */
+        .creator-info { text-align: center; margin-bottom: 20px; }
+        .creator-img {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        h2 { color: var(--secondary); text-align: center; }
+        
+        input[type="text"], input[type="file"] {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border: 2px solid #eee; border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .content-box {
+            background: #fff5f7; border-radius: 15px;
+            padding: 20px; text-align: justify;
+            font-size: 14px; line-height: 1.6;
+            margin-bottom: 20px; border: 1px solid #ffe3e8;
+        }
+
+        /* Signature Canvas */
+        #sig-canvas {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            background: #fafafa;
+            touch-action: none;
+            width: 100%;
+            height: 150px;
+        }
+
+        .btn {
+            background: var(--primary); color: #fff;
+            border: none; padding: 12px 20px;
+            border-radius: 10px; cursor: pointer;
+            width: 100%; font-weight: bold; font-size: 16px;
+            transition: 0.3s; margin-top: 10px;
+        }
+        .btn:hover { background: var(--secondary); }
+
+        /* Certificate View */
+        #certificate {
+            padding: 40px; border: 15px double var(--primary);
+            background: #fff; position: relative;
+            text-align: center; display: none;
+        }
+        .cert-header { font-size: 24px; color: var(--secondary); font-weight: bold; margin-bottom: 20px; }
+        .cert-images {
+            display: flex; justify-content: space-around; align-items: center; margin: 20px 0;
+        }
+        .cert-img-box { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; }
+        .signature-display { width: 150px; border-bottom: 1.5px solid #333; margin-top: 10px; }
+
+        .heart-icon { color: var(--primary); font-size: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Step 1: Welcome & Creator Intro -->
+    <div class="step active" id="step1">
+        <div class="creator-info">
+            <!-- আপনার ছবি এখানে পরিবর্তন করুন -->
+            <img src="https://i.postimg.cc/HsDZyD9L/5c79d732-a371-41d0-ab14-e87bf2aa6ed4.png" class="creator-img" alt="My Photo" id="myPhoto">
+            <h3>💝  Rofiqul Islam Tanvir <hr>💝    আমার পক্ষ থেকে আপনার জন্য একটি অঙ্গীকারনামা 💖</h3>
+        </div>
+        <p>শুরু করতে আপনার নাম লিখুন:</p>
+        <input type="text" id="userName" placeholder="আপনার নাম...">
+        <button class="btn" onclick="nextStep(2)">পরবর্তী ধাপ</button>
+    </div>
+
+    <!-- Step 2: Policy/Content -->
+    <div class="step" id="step2">
+        <h2>অঙ্গীকারনামা পড়ুন 📜</h2>
+        <div class="content-box">
+            আমি আজ স্বেচ্ছায় অঙ্গীকার করিতেছি যে, আমার প্রিয় মানুষটি আমার সাথে কিছু ব্যক্তিগত অভিজ্ঞতা শেয়ার করলে আমি মনোযোগ দিয়ে শুনবো। 
+            আমি প্রতিশ্রুতি দিচ্ছি যে, তার কথা শুনে অযথা রাগ করবো না বা ভুল বুঝবো না। 
+            বরং বর্তমানের সম্মান এবং ভালোবাসাকেই বেশি গুরুত্ব দেবো। তুমি বলতে পারো আমি তোমাকে কিচ্ছু বলবো না সত্যি সত্যি সত্যি তিন সত্যি বলো না প্লিজ 🙏
+            <br><br>
+            <span style="color:var(--secondary)">আপনি কি এই শর্তাবলীতে একমত?</span>
+        </div>
+        <button class="btn" onclick="nextStep(3)">হ্যাঁ, আমি একমত</button>
+    </div>
+
+    <!-- Step 3: Photo & Signature -->
+    <div class="step" id="step3">
+        <h2>আপনার ছবি ও স্বাক্ষর ✍️</h2>
+        <p>আপনার একটি ছবি দিন:</p>
+        <input type="file" id="userPhotoInput" accept="image/*">
+        
+        <p>নিচের বক্সে আঙুল দিয়ে স্বাক্ষর করুন:</p>
+        <canvas id="sig-canvas"></canvas>
+        <button style="background:none; border:none; color:blue; cursor:pointer; font-size:12px;" onclick="clearCanvas()">পরিষ্কার করুন</button>
+        
+        <button class="btn" onclick="generateCertificate()">অঙ্গীকার সম্পন্ন করুন</button>
+    </div>
+
+    <!-- Final Result: The Certificate -->
+    <div id="certificate">
+        <div class="cert-header">💖 অঙ্গীকারনামা 💖</div>
+        
+        <div class="cert-images">
+            <div>
+                <img src="https://via.placeholder.com/100" class="cert-img-box" id="certMyImg">
+                <p style="font-size:10px">প্রেরক</p>
+            </div>
+            <div class="heart-icon">❤️</div>
+            <div>
+                <img src="" class="cert-img-box" id="certUserImg">
+                <p style="font-size:10px">অঙ্গীকারকারী</p>
+            </div>
+        </div>
+
+        <p style="font-size: 13px; text-align: justify; line-height: 1.5;">
+            আমি <b><span id="finalName"></span></b>, আজ সুস্থ মস্তিষ্কে অঙ্গীকার করছি যে, আমি আমাদের সম্পর্কের বিশ্বাস ও ভালোবাসাকে চিরকাল সম্মান করব। আমি আমার প্রিয় মানুষের কথা ধৈর্য সহকারে শুনব এবং বিচারহীনভাবে ভালোবাসব।
+        </p>
+
+        <div style="margin-top: 30px; text-align: right;">
+            <img id="finalSigImage" class="signature-display">
+            <p style="font-size: 12px; margin-right: 20px;">স্বাক্ষর</p>
+        </div>
+        
+        <p style="font-size: 10px; color: #888; margin-top: 20px;">তারিখ: <span id="finalDate"></span></p>
+    </div>
+
+    <!-- Final Step: Download Button -->
+    <div class="step" id="step4">
+        <h2 style="color: green;">অভিনন্দন! 🎉</h2>
+        <p style="text-align: center;">আপনার অঙ্গীকারনামাটি তৈরি হয়ে গেছে। নিচে ক্লিক করে এটি ডাউনলোড করে নিন।</p>
+        <button class="btn" style="background: #28a745;" onclick="downloadCertificate()">ডাউনলোড করুন (Image)</button>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    const canvas = document.getElementById('sig-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    // Signature Logic
+    function startDrawing(e) {
+        drawing = true;
+        ctx.beginPath();
+        const pos = getPos(e);
+        ctx.moveTo(pos.x, pos.y);
+    }
+    function stopDrawing() { drawing = false; }
+    function draw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#000";
+        ctx.stroke();
+    }
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+
+    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    function nextStep(step) {
+        if (step === 2 && !document.getElementById('userName').value) {
+            alert("অনুগ্রহ করে নাম লিখুন"); return;
+        }
+        document.querySelector('.step.active').classList.remove('active');
+        document.getElementById('step' + step).classList.add('active');
+    }
+
+    function generateCertificate() {
+        const name = document.getElementById('userName').value;
+        const userPhotoInput = document.getElementById('userPhotoInput');
+        const myPhotoUrl = document.getElementById('myPhoto').src;
+
+        document.getElementById('finalName').innerText = name;
+        document.getElementById('finalDate').innerText = new Date().toLocaleDateString('bn-BD');
+        document.getElementById('certMyImg').src = myPhotoUrl;
+
+        // স্বাক্ষর ইমেজ হিসেবে কনভার্ট
+        const sigImage = canvas.toDataURL();
+        document.getElementById('finalSigImage').src = sigImage;
+
+        // ইউজারের ফটো প্রিভিউ
+        if (userPhotoInput.files && userPhotoInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('certUserImg').src = e.target.result;
+                showCertificate();
+            }
+            reader.readAsDataURL(userPhotoInput.files[0]);
+        } else {
+            alert("অনুগ্রহ করে একটি ছবি আপলোড করুন");
+        }
+    }
+
+    function showCertificate() {
+        document.getElementById('certificate').style.display = 'block';
+        nextStep(4);
+    }
+
+    function downloadCertificate() {
+        const cert = document.getElementById('certificate');
+        html2canvas(cert, { scale: 2 }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'Angikar-Nama.png';
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+</script>
+
+</body>
+</html>
